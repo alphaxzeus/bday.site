@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Amulya!</title>
+
+<style>
+body {
+margin: 0;
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg, #ffe4ec, #fff0f5);
+color: #333;
+overflow-x: hidden;
+}
+
+/* Header */
+header {
+background: linear-gradient(90deg, #ff69b4, #ffb6c1);
+color: white;
+text-align: center;
+padding: 60px 20px;
+}
+
+header h1 {
+font-size: 3em;
+margin: 0;
+animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+0%,100% { transform: translateY(0); }
+50% { transform: translateY(-10px); }
+}
+
+header p {
+font-size: 1.3em;
+margin-top: 10px;
+}
+
+/* Sections */
+section {
+padding: 60px 20px;
+text-align: center;
+}
+
+#section1 { background-color: #fff; }
+#section2 { background-color: #ffe4ec; }
+#section3 { background-color: #fff; }
+
+h2 {
+color: #ff1493;
+font-size: 2em;
+margin-bottom: 20px;
+}
+
+h3 {
+color: #ff69b4;
+font-size: 1.5em;
+margin-bottom: 15px;
+}
+
+ul {
+list-style: none;
+padding: 0;
+max-width: 700px;
+margin: 0 auto;
+text-align: left;
+}
+
+ul li {
+background: #fff0f8;
+border-left: 5px solid #ff69b4;
+margin: 10px 0;
+padding: 15px 20px;
+border-radius: 10px;
+font-size: 1.1em;
+}
+
+p {
+font-size: 1.1em;
+max-width: 700px;
+margin: 0 auto 30px;
+line-height: 1.6em;
+}
+
+/* Buttons */
+button {
+background-color: #ff69b4;
+border: none;
+color: white;
+padding: 15px 25px;
+font-size: 1em;
+border-radius: 30px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+button:hover {
+background-color: #ff1493;
+transform: scale(1.1);
+}
+
+/* Confetti */
+#confetti {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+overflow: hidden;
+}
+
+.confetti-piece {
+position: absolute;
+width: 10px;
+height: 10px;
+background-color: hsl(var(--hue), 70%, 60%);
+animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Floating Hearts */
+.heart {
+position: fixed;
+bottom: -20px;
+font-size: 20px;
+animation: rise 6s linear infinite;
+opacity: 0.8;
+}
+
+@keyframes rise {
+0% { transform: translateY(0); opacity: 1; }
+100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Footer */
+footer {
+background-color: #ffb6c1;
+text-align: center;
+padding: 20px;
+color: white;
+font-weight: 500;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎉 Happy Birthday, Amulya! 🎉</h1>
+<p>Today the world celebrates the most dramatic, funniest, cutest main character to ever exist.</p>
+</header>
+
+<section id="section1">
+<h2>🎭 The Official Amulya Appreciation Post</h2>
+<h3>“Reasons You’re Actually Unreal”</h3>
+<ul>
+<li>You’re dramatic in the funniest way possible and I lowkey love it.</li>
+<li>Your humor? Elite.</li>
+<li>You somehow make 2–3 weeks feel like a whole rom-com season.</li>
+<li>The way you react to things is 10x better than the actual thing.</li>
+<li>Your smile should honestly be copyrighted.</li>
+</ul>
+</section>
+
+<section id="section2">
+<h2>📖 Our Very Short But Iconic Story</h2>
+<p>
+It started with random conversations that somehow turned into inside jokes.
+Then came the chaos — the laughter, the teasing, the dramatic retellings of the most ordinary things.
+Somehow in the middle of all that, we built something that feels like a highlight reel of pure serotonin.
+Short? Maybe. Iconic? Absolutely.
+</p>
+<button onclick="launchConfetti()">Celebrate!</button>
+<div id="confetti"></div>
+</section>
+
+<section id="section3">
+<h2>🎂 Birthday Message</h2>
+<h3>“Okay Fine, I’ll Be Serious For 30 Seconds.”</h3>
+<p>
+Amulya, I genuinely hope this year gives you everything you deserve.
+I hope you laugh loudly, win at life, look stunning without trying,
+and keep being unapologetically you.
+I’m really glad I get to be around for this chapter.
+And I can’t wait to make more chaotic memories with you.
+</p>
+</section>
+
+<section>
+<button onclick="dramaticMessage()">⚠️ DO NOT CLICK THIS ⚠️</button>
+</section>
+
+<footer>
+Happy Birthday, Amulya 💖
+</footer>
+
+<script>
+/* Confetti */
+function launchConfetti() {
+const confettiContainer = document.getElementById('confetti');
+for (let i = 0; i < 120; i++) {
+const confetti = document.createElement('div');
+confetti.classList.add('confetti-piece');
+confetti.style.left = Math.random() * 100 + 'vw';
+confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+confetti.style.setProperty('--hue', Math.random() * 360);
+confettiContainer.appendChild(confetti);
+setTimeout(() => confetti.remove(), 5000);
+}
+}
+
+/* Floating Hearts Generator */
+setInterval(() => {
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "💖";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+document.body.appendChild(heart);
+setTimeout(() => heart.remove(), 6000);
+}, 800);
+
+/* Dramatic Button */
+function dramaticMessage() {
+alert("Amulya 💕\n\nYou really clicked it.\n\nI just wanted to say...\nYou're my favorite plot twist.\n\nHappy Birthday, main character.");
+}
+</script>
+
+</body>
+</html>
+
